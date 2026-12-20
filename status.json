@@ -1,8 +1,8 @@
 {
-  "fetched_at": "2026-12-20T17:32:03.547Z",
-  "source_updated": "2026-12-20T16:28:06Z",
-  "lifts_updated": "2026-12-20T15:44:12Z",
-  "trails_updated": "2026-12-20T15:44:12Z",
+  "fetched_at": "2026-12-20T20:39:38.210Z",
+  "source_updated": "2026-12-20T19:05:40Z",
+  "lifts_updated": "2026-12-20T19:05:40Z",
+  "trails_updated": "2026-12-20T18:49:49Z",
   "operations": {
     "resortStatus": "Open",
     "openTime": null,
@@ -14,7 +14,7 @@
   },
   "lifts": {
     "Eagle Express": "open",
-    "Lions Express": "closed",
+    "Lions Express": "open",
     "Raven Ridge": "closed",
     "Easy Rider": "open",
     "Sky Quad": "closed",
@@ -34,7 +34,7 @@
     "B-Hip": "closed",
     "Blow-By": "closed",
     "Detention Glades": "closed",
-    "Collins": "closed",
+    "Collins": "open",
     "Horizon": "closed",
     "Humpty Dumpty": "closed",
     "Cat Track (upper)": "closed",

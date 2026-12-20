@@ -1,36 +1,36 @@
 {
-  "key": "2026-12-19_10am_vs_2026-12-18_3pm",
-  "created_at": "2026-12-19T22:33:57.037Z",
+  "key": "2026-12-20_10am_vs_2026-12-19_3pm",
+  "created_at": "2026-12-20T20:39:38.213Z",
   "compare": {
     "from": {
       "label": "yesterday_3pm",
-      "fetched_at": "2026-12-18T22:00:02.751Z"
+      "fetched_at": "2026-12-19T22:33:57.032Z"
     },
     "to": {
       "label": "today_10am",
-      "fetched_at": "2026-12-19T22:33:57.032Z"
+      "fetched_at": "2026-12-20T20:39:38.210Z"
     }
   },
   "summary": {
-    "opened_total": 1,
-    "closed_total": 1,
-    "opened_lifts": 0,
+    "opened_total": 2,
+    "closed_total": 0,
+    "opened_lifts": 1,
     "closed_lifts": 0,
     "opened_trails": 1,
-    "closed_trails": 1
+    "closed_trails": 0
   },
   "details": {
     "lifts": {
-      "opened": [],
+      "opened": [
+        "Lions Express"
+      ],
       "closed": []
     },
     "trails": {
       "opened": [
-        "PGS"
-      ],
-      "closed": [
         "Collins"
-      ]
+      ],
+      "closed": []
     }
   },
   "placeholders": {
@@ -39,7 +39,7 @@
     "instagram_post_id": null,
     "instagram_story_posted": false,
     "instagram_story_id": null,
-    "caption_image": "Cypress Update\nSaturday, December 19\n\n1 new run open today\n  • PGS\n\n1 run closed from today\n  • Collins",
-    "caption_ig": "Cypress Update\nSaturday, December 19\n\n1 new run open today\n  • PGS\n\n1 run closed from today\n  • Collins\n\nLive map: https://harrmony.github.io/cypress-status-map/"
+    "caption_image": "Cypress Update\nSunday, December 20\n\n1 new chair open today\n  • Lions Express\n\n1 new run open today\n  • Collins",
+    "caption_ig": "Cypress Update\nSunday, December 20\n\n1 new chair open today\n  • Lions Express\n\n1 new run open today\n  • Collins\n\nLive map: https://harrmony.github.io/cypress-status-map/"
   }
 }
