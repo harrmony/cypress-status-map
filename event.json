@@ -35,10 +35,10 @@
   },
   "placeholders": {
     "screenshot_path": null,
-    "instagram_posted": false,
-    "instagram_post_id": null,
-    "instagram_story_posted": false,
-    "instagram_story_id": null,
+    "instagram_posted": true,
+    "instagram_post_id": "17868846609692349",
+    "instagram_story_posted": true,
+    "instagram_story_id": "17959966218313128",
     "caption_image": "Cypress Update\nSunday, December 20\n\n1 new chair open today\n  • Lions Express\n\n1 new run open today\n  • Collins",
     "caption_ig": "Cypress Update\nSunday, December 20\n\n1 new chair open today\n  • Lions Express\n\n1 new run open today\n  • Collins\n\nLive map: https://harrmony.github.io/cypress-status-map/"
   }
