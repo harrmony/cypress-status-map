@@ -1,9 +1,11 @@
   name: Update Cypress status.json
 
   on:
-    schedule:
-      - cron: "*/13 * * * *"
     workflow_dispatch:
+  
+  concurrency:
+    group: cypress-status-update
+    cancel-in-progress: false
 
   permissions:
     contents: write
