@@ -1,8 +1,8 @@
 {
-  "fetched_at": "2026-12-24T16:51:12.451Z",
-  "source_updated": "2026-12-24T15:37:57Z",
-  "lifts_updated": "2026-12-24T15:37:57Z",
-  "trails_updated": "2026-12-24T15:37:57Z",
+  "fetched_at": "2026-12-24T21:46:57.415Z",
+  "source_updated": "2026-12-24T20:49:23Z",
+  "lifts_updated": "2026-12-24T20:49:23Z",
+  "trails_updated": "2026-12-24T20:49:23Z",
   "operations": {
     "resortStatus": "Open",
     "openTime": null,
@@ -35,7 +35,7 @@
     "Blow-By": "closed",
     "Detention Glades": "closed",
     "Collins": "open",
-    "Horizon": "closed",
+    "Horizon": "open",
     "Humpty Dumpty": "open",
     "Cat Track (upper)": "open",
     "Primary Power": "closed",
