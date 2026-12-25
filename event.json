@@ -35,10 +35,10 @@
   },
   "placeholders": {
     "screenshot_path": null,
-    "instagram_posted": false,
-    "instagram_post_id": null,
-    "instagram_story_posted": false,
-    "instagram_story_id": null,
+    "instagram_posted": true,
+    "instagram_post_id": "17895079452469215",
+    "instagram_story_posted": true,
+    "instagram_story_id": "18126213487970008",
     "caption_image": "Cypress Update\nFriday, December 25\n\n3 new runs open today\n  • Cascade\n  • Lower Fork\n  • Unrun",
     "caption_ig": "Cypress Update\nFriday, December 25\n\n3 new runs open today\n  • Cascade\n  • Lower Fork\n  • Unrun\n\nLive map: https://harrmony.github.io/cypress-status-map/"
   }
