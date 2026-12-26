@@ -1,10 +1,10 @@
 {
-  "fetched_at": "2026-12-26T16:45:24.161Z",
-  "source_updated": "2026-12-26T16:21:03Z",
-  "lifts_updated": "2026-12-26T16:19:37Z",
-  "trails_updated": "2026-12-26T16:19:37Z",
+  "fetched_at": "2026-12-26T16:55:20.763Z",
+  "source_updated": "2026-12-26T16:53:27Z",
+  "lifts_updated": "2026-12-26T16:53:27Z",
+  "trails_updated": "2026-12-26T16:53:27Z",
   "operations": {
-    "resortStatus": "Closed",
+    "resortStatus": "Open",
     "openTime": null,
     "closeTime": null,
     "nightOpenTime": null,
@@ -13,10 +13,10 @@
     "summerLiftStatus": null
   },
   "lifts": {
-    "Eagle Express": "closed",
-    "Lions Express": "closed",
+    "Eagle Express": "on-hold",
+    "Lions Express": "open",
     "Raven Ridge": "closed",
-    "Easy Rider": "closed",
+    "Easy Rider": "open",
     "Sky Quad": "closed",
     "Midway Chair": "closed"
   },
