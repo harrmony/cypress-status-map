@@ -42,10 +42,10 @@
   },
   "placeholders": {
     "screenshot_path": null,
-    "instagram_posted": false,
-    "instagram_post_id": null,
-    "instagram_story_posted": false,
-    "instagram_story_id": null,
+    "instagram_posted": true,
+    "instagram_post_id": "18085933055723396",
+    "instagram_story_posted": true,
+    "instagram_story_id": "17967441122995953",
     "caption_image": "Cypress Update\nSunday, December 27\n\n3 new chairs open today\n  • Eagle Express\n  • Easy Rider\n  • Lions Express\n\n6 new runs open today\n  • B-Hip\n  • Blow-By\n  • Hose Side\n  • Lower Trumpeter\n  • T-33\n  • Trumpeter",
     "caption_ig": "Cypress Update\nSunday, December 27\n\n3 new chairs open today\n  • Eagle Express\n  • Easy Rider\n  • Lions Express\n\n6 new runs open today\n  • B-Hip\n  • Blow-By\n  • Hose Side\n  • Lower Trumpeter\n  • T-33\n  • Trumpeter\n\nLive map: https://harrmony.github.io/cypress-status-map/"
   }
