@@ -1,8 +1,8 @@
 {
-  "fetched_at": "2026-12-27T21:35:25.367Z",
-  "source_updated": "2026-12-27T16:12:12Z",
-  "lifts_updated": "2026-12-27T15:33:52Z",
-  "trails_updated": "2026-12-27T15:33:52Z",
+  "fetched_at": "2026-12-27T21:50:32.410Z",
+  "source_updated": "2026-12-27T21:38:08Z",
+  "lifts_updated": "2026-12-27T21:38:08Z",
+  "trails_updated": "2026-12-27T21:38:08Z",
   "operations": {
     "resortStatus": "Open",
     "openTime": null,
@@ -17,7 +17,7 @@
     "Lions Express": "open",
     "Raven Ridge": "closed",
     "Easy Rider": "open",
-    "Sky Quad": "closed",
+    "Sky Quad": "open",
     "Midway Chair": "closed"
   },
   "trails": {
@@ -72,10 +72,10 @@
     "Shore Line": "closed",
     "Runway": "open",
     "T-33": "open",
-    "Horsefly Canyon": "closed",
-    "Glades": "closed",
-    "Tomcat": "closed",
-    "Ripcord": "closed",
+    "Horsefly Canyon": "open",
+    "Glades": "open",
+    "Tomcat": "open",
+    "Ripcord": "open",
     "Top Gun": "closed",
     "Shuttle": "closed",
     "Blaster": "closed",
