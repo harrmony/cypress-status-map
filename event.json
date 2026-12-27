@@ -1,43 +1,52 @@
 {
-  "key": "2026-12-26_10am_vs_2026-12-25_3pm",
-  "created_at": "2026-12-26T20:10:22.413Z",
+  "key": "2026-12-27_10am_vs_2026-12-26_3pm",
+  "created_at": "2026-12-27T20:05:20.454Z",
   "compare": {
     "from": {
       "label": "yesterday_3pm",
-      "fetched_at": "2026-12-25T22:55:21.624Z"
+      "fetched_at": "2026-12-26T23:00:23.095Z"
     },
     "to": {
       "label": "today_10am",
-      "fetched_at": "2026-12-26T20:10:22.380Z"
+      "fetched_at": "2026-12-27T20:05:20.421Z"
     }
   },
   "summary": {
-    "opened_total": 1,
+    "opened_total": 9,
     "closed_total": 0,
-    "opened_lifts": 0,
+    "opened_lifts": 3,
     "closed_lifts": 0,
-    "opened_trails": 1,
+    "opened_trails": 6,
     "closed_trails": 0
   },
   "details": {
     "lifts": {
-      "opened": [],
+      "opened": [
+        "Eagle Express",
+        "Easy Rider",
+        "Lions Express"
+      ],
       "closed": []
     },
     "trails": {
       "opened": [
-        "Hutch"
+        "B-Hip",
+        "Blow-By",
+        "Hose Side",
+        "Lower Trumpeter",
+        "T-33",
+        "Trumpeter"
       ],
       "closed": []
     }
   },
   "placeholders": {
     "screenshot_path": null,
-    "instagram_posted": true,
-    "instagram_post_id": "18126982039738198",
-    "instagram_story_posted": true,
-    "instagram_story_id": "18110826620374540",
-    "caption_image": "Cypress Update\nSaturday, December 26\n\n1 new run open today\n  • Hutch",
-    "caption_ig": "Cypress Update\nSaturday, December 26\n\n1 new run open today\n  • Hutch\n\nLive map: https://harrmony.github.io/cypress-status-map/"
+    "instagram_posted": false,
+    "instagram_post_id": null,
+    "instagram_story_posted": false,
+    "instagram_story_id": null,
+    "caption_image": "Cypress Update\nSunday, December 27\n\n3 new chairs open today\n  • Eagle Express\n  • Easy Rider\n  • Lions Express\n\n6 new runs open today\n  • B-Hip\n  • Blow-By\n  • Hose Side\n  • Lower Trumpeter\n  • T-33\n  • Trumpeter",
+    "caption_ig": "Cypress Update\nSunday, December 27\n\n3 new chairs open today\n  • Eagle Express\n  • Easy Rider\n  • Lions Express\n\n6 new runs open today\n  • B-Hip\n  • Blow-By\n  • Hose Side\n  • Lower Trumpeter\n  • T-33\n  • Trumpeter\n\nLive map: https://harrmony.github.io/cypress-status-map/"
   }
 }
