@@ -1,8 +1,8 @@
 {
-  "fetched_at": "2026-12-29T18:10:24.489Z",
-  "source_updated": "2026-12-29T18:05:50Z",
+  "fetched_at": "2026-12-29T18:20:22.275Z",
+  "source_updated": "2026-12-29T18:10:26Z",
   "lifts_updated": "2026-12-29T18:05:50Z",
-  "trails_updated": "2026-12-29T18:05:50Z",
+  "trails_updated": "2026-12-29T18:10:26Z",
   "operations": {
     "resortStatus": "Open",
     "openTime": null,
@@ -39,7 +39,7 @@
     "Humpty Dumpty": "open",
     "Cat Track (upper)": "open",
     "Primary Power": "closed",
-    "Horizon By-Pass": "closed",
+    "Horizon By-Pass": "open",
     "Lower Bowen": "closed",
     "Hutch": "open",
     "Upper Bowen": "closed",
