@@ -1,8 +1,8 @@
 {
-  "fetched_at": "2026-12-29T01:00:24.448Z",
-  "source_updated": "2026-12-29T00:21:34Z",
+  "fetched_at": "2026-12-29T01:15:20.722Z",
+  "source_updated": "2026-12-29T01:01:47Z",
   "lifts_updated": "2026-12-28T15:51:43Z",
-  "trails_updated": "2026-12-29T00:21:34Z",
+  "trails_updated": "2026-12-29T01:01:47Z",
   "operations": {
     "resortStatus": "Open",
     "openTime": null,
@@ -32,7 +32,7 @@
     "Lower Trumpeter": "closed",
     "Hose Side": "closed",
     "B-Hip": "closed",
-    "Blow-By": "open",
+    "Blow-By": "closed",
     "Detention Glades": "closed",
     "Collins": "open",
     "Horizon": "open",
