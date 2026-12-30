@@ -1,7 +1,7 @@
 {
-  "fetched_at": "2026-12-30T01:00:23.618Z",
-  "source_updated": "2026-12-29T23:54:43Z",
-  "lifts_updated": "2026-12-29T23:54:43Z",
+  "fetched_at": "2026-12-30T01:10:36.069Z",
+  "source_updated": "2026-12-30T01:05:17Z",
+  "lifts_updated": "2026-12-30T01:05:17Z",
   "trails_updated": "2026-12-29T18:10:26Z",
   "operations": {
     "resortStatus": "Open",
@@ -14,7 +14,7 @@
   },
   "lifts": {
     "Eagle Express": "on-hold",
-    "Lions Express": "open",
+    "Lions Express": "on-hold",
     "Raven Ridge": "closed",
     "Easy Rider": "open",
     "Sky Quad": "open",
