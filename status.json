@@ -1,7 +1,7 @@
 {
-  "fetched_at": "2027-01-01T04:10:15.662Z",
-  "source_updated": "2026-12-31T19:42:44Z",
-  "lifts_updated": "2026-12-31T19:42:44Z",
+  "fetched_at": "2027-01-01T04:25:15.534Z",
+  "source_updated": "2027-01-01T04:18:24Z",
+  "lifts_updated": "2027-01-01T04:18:24Z",
   "trails_updated": "2026-12-31T19:42:44Z",
   "operations": {
     "resortStatus": "Open",
@@ -17,7 +17,7 @@
     "Lions Express": "open",
     "Raven Ridge": "closed",
     "Easy Rider": "open",
-    "Sky Quad": "open",
+    "Sky Quad": "closed",
     "Midway Chair": "closed"
   },
   "trails": {
