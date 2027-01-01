@@ -34,10 +34,10 @@
   },
   "placeholders": {
     "screenshot_path": null,
-    "instagram_posted": false,
-    "instagram_post_id": null,
-    "instagram_story_posted": false,
-    "instagram_story_id": null,
+    "instagram_posted": true,
+    "instagram_post_id": "18594123274078203",
+    "instagram_story_posted": true,
+    "instagram_story_id": "18102344186148531",
     "caption_image": "Cypress Update\nFriday, January 1\n\n2 new runs open today\n  • Primary Power\n  • Slash",
     "caption_ig": "Cypress Update\nFriday, January 1\n\n2 new runs open today\n  • Primary Power\n  • Slash\n\nLive map: https://harrmony.github.io/cypress-status-map/"
   }
