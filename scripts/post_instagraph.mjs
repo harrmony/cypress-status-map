@@ -530,11 +530,6 @@ async function photoContainer(filename, params = {}) {
   return createContainer({ image_url: imageUrl, ...params });
 }
 
-function changeCaption(caption) {
-  const lines = caption.split("\n");
-  return `${lines[0]}\nFor a live status map, see link in bio\n\n${lines.slice(1).join("\n")}`;
-}
-
 function mapCaption(snapshot) {
   const countOpen = statuses => Object.values(statuses || {}).filter(s => s === "open").length;
   return [
@@ -549,9 +544,9 @@ function mapCaption(snapshot) {
 
 async function renderChanges(caption) {
   await generateCaptionedImage({ caption });
-  // Keep the original artwork intact while meeting Meta's 4:5 feed limit.
+  // Square cover matches the two map panels; contain, never crop the artwork.
   await sharp(OUTPUT_IMAGE_FILE)
-    .resize({ width: 1080, height: 1350, fit: "contain", background: "#EAF0F5" })
+    .resize({ width: 1080, height: 1080, fit: "contain", background: "#EAF0F5" })
     .jpeg({ quality: 94, chromaSubsampling: "4:4:4" }).toFile(FILES.change);
   await generateStory(OUTPUT_IMAGE_FILE, FILES.changeStory);
 }
@@ -588,7 +583,14 @@ async function main() {
   const p = event.placeholders;
   const changeRequired = p.change_post_required === true;
   const snapshot = event.map_snapshot;
-  const changePending = changeRequired && (!p.instagram_posted || !p.instagram_story_posted);
+  if (!generateOnly && p.instagram_map_posted && p.instagram_map_includes_change === true && !p.instagram_posted) {
+    p.instagram_posted = true;
+    p.instagram_post_id = p.instagram_map_post_id ?? null;
+    await saveEvent(event);
+  }
+  const changePending = changeRequired && (
+    (!p.instagram_map_posted && !p.instagram_posted) || !p.instagram_story_posted
+  );
   const mapPending = !p.instagram_map_posted || !p.instagram_map_story_left_posted || !p.instagram_map_story_right_posted;
 
   if (!changePending && !mapPending) {
@@ -614,28 +616,50 @@ async function main() {
     }
   }
 
-  if (changeRequired) {
-    // Preserve the existing update-feed field names.
-    await attempt("change feed", () => publishOnce(event, "instagram", async () =>
-      photoContainer(FILES.change, { caption: changeCaption(p.caption_image) })
-    ));
-    if (p.instagram_posted) {
+  // One parent carousel: the update cover (if there are significant changes),
+  // followed by the continuous left and right map tiles. No separate feed post.
+  await attempt("daily carousel", () => publishOnce(event, "instagram_map", async () => {
+    // Do not repeat the update cover if an old version already posted it today.
+    const includeChange = changeRequired && !p.instagram_posted;
+    const children = [];
+    if (includeChange) {
+      children.push(await photoContainer(FILES.change, { is_carousel_item: true }));
+    }
+    children.push(await photoContainer(FILES.left, { is_carousel_item: true }));
+    children.push(await photoContainer(FILES.right, { is_carousel_item: true }));
+    for (const id of children) await waitUntilFinished(id);
+
+    const caption = includeChange
+      ? p.caption_image + "\n\n" + mapCaption(snapshot)
+      : mapCaption(snapshot);
+
+    const containerId = await createContainer({
+      media_type: "CAROUSEL",
+      children: children.join(","),
+      caption: caption.slice(0, 2200)
+    });
+    // Stored alongside the parent container ID by publishOnce. This allows
+    // retries to reconcile the legacy change-post flags without reposting.
+    p.instagram_map_includes_change = includeChange;
+    return containerId;
+  }));
+
+  if (p.instagram_map_posted) {
+    // Preserve the old event.json fields for consumers of the update status.
+    // Both feed flags point at the single combined carousel if it has a cover.
+    if (p.instagram_map_includes_change === true && !p.instagram_posted) {
+      p.instagram_posted = true;
+      p.instagram_post_id = p.instagram_map_post_id ?? null;
+      await saveEvent(event);
+    }
+
+    if (changeRequired) {
       await attempt("change story", () => publishOnce(event, "instagram_story", () =>
         photoContainer(FILES.changeStory, { media_type: "STORIES" })
       ));
     }
   }
 
-  await attempt("map carousel", () => publishOnce(event, "instagram_map", async () => {
-    const left = await photoContainer(FILES.left, { is_carousel_item: true });
-    const right = await photoContainer(FILES.right, { is_carousel_item: true });
-    await waitUntilFinished(left);
-    await waitUntilFinished(right);
-    return createContainer({
-      media_type: "CAROUSEL", children: `${left},${right}`,
-      caption: mapCaption(snapshot).slice(0, 2200)
-    });
-  }));
   // Only publish the pair of map stories after the carousel has published.
   if (p.instagram_map_posted) {
     await attempt("map story left", () => publishOnce(event, "instagram_map_story_left", () =>
