@@ -1,0 +1,47 @@
+name: Test Instagram Images
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          path: main
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: main
+
+      - name: Checkout data
+        uses: actions/checkout@v5
+        with:
+          ref: data
+          path: data
+
+      - name: Generate preview images
+        run: |
+          rm -f ig*.jpg ig_post.png
+          node ../main/scripts/post_instagraph.mjs --preview
+        working-directory: data
+
+      - name: Save preview images
+        uses: actions/upload-artifact@v4
+        with:
+          name: instagram-preview
+          path: |
+            data/ig*.jpg
+            data/ig_post.png
