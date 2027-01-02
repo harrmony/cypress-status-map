@@ -152,6 +152,9 @@ function buildCaption({ liftsOpened, trailsOpened, liftsClosed, trailsClosed }) 
 const HISTORY_FILE = "history.json";
 const EVENT_FILE = "event.json";
 const HISTORY_RETENTION_HOURS = 48;
+// Vancouver-local daily Instagram snapshot time. Change both here if needed.
+const DAILY_POST_HOUR = 11;
+const DAILY_POST_MINUTE = 0;
 
 // ---- Timezone helpers (DST-safe) ----
 function getTzParts(date, timeZone = TIME_ZONE) {
@@ -409,12 +412,6 @@ history.snapshots = pruneSnapshots(history.snapshots, now);
 const todayParts = getTzParts(now, TIME_ZONE);
 const yesterdayParts = getTzParts(new Date(now.getTime() - 24 * 60 * 60 * 1000), TIME_ZONE);
 
-// UPDATED TO 12pm for SPRING HOURS - was 10am
-const target10amToday = zonedTimeToUtc({
-  year: todayParts.year, month: todayParts.month, day: todayParts.day,
-  hour: 12, minute: 0, second: 0
-}, TIME_ZONE);
-
 const target3pmYesterday = zonedTimeToUtc({
   year: yesterdayParts.year, month: yesterdayParts.month, day: yesterdayParts.day,
   hour: 15, minute: 0, second: 0
@@ -425,7 +422,7 @@ const snapYest3 = nearestSnapshot(history.snapshots, target3pmYesterday, 90);
 
 
 
-// --- Guard: require a snapshot from TODAY at/after 10:00 Vancouver time ---
+// Require a snapshot from today at or after the daily post time.
 function sameYmd(a, b) {
   return a.year === b.year && a.month === b.month && a.day === b.day;
 }
@@ -463,92 +460,81 @@ function nearestSnapshotAtOrAfterLocal(snapshots, dayParts, targetHour, targetMi
   return best; // null if nothing >= target within tolerance
 }
 
-//ALSO SHIFTED TO 12pm for Spring - was 10am
-const snapToday10Valid = nearestSnapshotAtOrAfterLocal(history.snapshots, todayParts, 12, 0, 600); // This sets it for 10am
+const snapToday = nearestSnapshotAtOrAfterLocal(
+  history.snapshots, todayParts, DAILY_POST_HOUR, DAILY_POST_MINUTE, 600
+);
 
-
-
-
-// Build event key so we only fire once per day
-const eventKey = `${ymdKey(todayParts)}_10am_vs_${ymdKey(yesterdayParts)}_3pm`;
+// A daily event is needed even if no runs changed. The map uses this same
+// frozen snapshot so retries never silently change the image or its timestamp.
+const dayKey = ymdKey(todayParts);
+const timeLabel = `${String(DAILY_POST_HOUR).padStart(2, "0")}:${String(DAILY_POST_MINUTE).padStart(2, "0")}`;
+const eventKey = `${dayKey}_${timeLabel.replace(":", "")}_vs_${ymdKey(yesterdayParts)}_3pm`;
 history.meta = history.meta || {};
-const alreadyFired = history.meta.last_event_key === eventKey;
+const existingEvent = await readJsonOrNull(EVENT_FILE);
+// Check the date, not just the key, so changing the time cannot repost today.
+const alreadyFired =
+  history.meta.last_event_day === dayKey ||
+  String(history.meta.last_event_key || "").startsWith(dayKey + "_") ||
+  String(existingEvent?.key || "").startsWith(dayKey + "_");
 
-let event = null;
-
-if (snapToday10Valid && snapYest3 && !alreadyFired) {
-  // Diff lifts + trails
-  const liftsDiff = diffOpens(snapYest3.lifts, snapToday10Valid.lifts);
-  const trailsDiff = diffOpens(snapYest3.trails, snapToday10Valid.trails);
-
+if (snapToday && !alreadyFired) {
+  const compareAvailable = Boolean(snapYest3);
+  const emptyDiff = () => ({ opened: [], closed: [] });
+  const liftsDiff = compareAvailable ? diffOpens(snapYest3.lifts, snapToday.lifts) : emptyDiff();
+  const trailsDiff = compareAvailable ? diffOpens(snapYest3.trails, snapToday.trails) : emptyDiff();
   const openedCount = liftsDiff.opened.length + trailsDiff.opened.length;
   const closedCount = liftsDiff.closed.length + trailsDiff.closed.length;
+  const significant = compareAvailable && (openedCount >= 1 || closedCount >= 1);
 
-  const OPEN_THRESHOLD = 1;   // tweak
-  const CLOSE_THRESHOLD = 1;  // tweak
-
-  const significant = openedCount >= OPEN_THRESHOLD || closedCount >= CLOSE_THRESHOLD;
-
-  if (significant) {
-    
-    const caption = buildCaption({
+  const caption = significant ? buildCaption({
     liftsOpened: liftsDiff.opened,
     trailsOpened: trailsDiff.opened,
     liftsClosed: liftsDiff.closed,
     trailsClosed: trailsDiff.closed
-    });
+  }) : null;
 
-    const MAP_URL = "https://harrmony.github.io/cypress-status-map/";
-    const caption_image = caption;
-    // IG caption includes the link, but the image caption does not
-    const caption_ig = `${caption}\n\nLive map: ${MAP_URL}`;
-    
-    event = {
-      key: eventKey,
-      created_at: new Date().toISOString(),
-      compare: {
-        from: { label: "yesterday_3pm", fetched_at: snapYest3.fetched_at },
-        to:   { label: "today_10am", fetched_at: snapToday10Valid.fetched_at }
-      },
-      summary: {
-        opened_total: openedCount,
-        closed_total: closedCount,
-        opened_lifts: liftsDiff.opened.length,
-        closed_lifts: liftsDiff.closed.length,
-        opened_trails: trailsDiff.opened.length,
-        closed_trails: trailsDiff.closed.length
-      },
-      details: {
-        lifts: liftsDiff,
-        trails: trailsDiff
-      },
-      placeholders: {
-        screenshot_path: null,
-        instagram_posted: false,
-        instagram_post_id: null,
-        instagram_story_posted: false,
-        instagram_story_id: null,
-        caption_image,
-        caption_ig
-      }
-    };
+  const event = {
+    key: eventKey,
+    date: dayKey,
+    created_at: new Date().toISOString(),
+    compare: {
+      available: compareAvailable,
+      from: compareAvailable ? { label: "yesterday_3pm", fetched_at: snapYest3.fetched_at } : null,
+      to: { label: "today_" + timeLabel, fetched_at: snapToday.fetched_at }
+    },
+    summary: {
+      opened_total: openedCount, closed_total: closedCount,
+      opened_lifts: liftsDiff.opened.length, closed_lifts: liftsDiff.closed.length,
+      opened_trails: trailsDiff.opened.length, closed_trails: trailsDiff.closed.length
+    },
+    details: { lifts: liftsDiff, trails: trailsDiff },
+    // Frozen snapshot contains all the mapped lift and trail statuses.
+    map_snapshot: snapToday,
+    placeholders: {
+      screenshot_path: null,
+      change_post_required: significant,
+      instagram_posted: false,
+      instagram_post_id: null,
+      instagram_story_posted: false,
+      instagram_story_id: null,
+      instagram_map_posted: false,
+      instagram_map_post_id: null,
+      instagram_map_story_left_posted: false,
+      instagram_map_story_left_id: null,
+      instagram_map_story_right_posted: false,
+      instagram_map_story_right_id: null,
+      caption_image: caption,
+      caption_ig: caption ? `${caption}\n\nLive map: https://harrmony.github.io/cypress-status-map/` : null
+    }
+  };
 
-    // Save event placeholder for later automation steps
-    await fs.writeFile(EVENT_FILE, JSON.stringify(event, null, 2));
-    console.log(`[event] Significant change detected → wrote ${EVENT_FILE}`);
-
-    // Mark as fired so we don't spam
-    history.meta.last_event_key = eventKey;
-    history.meta.last_event_created_at = event.created_at;
-  } else {
-    console.log(`[event] Not significant (opened=${openedCount}, closed=${closedCount})`);
-  }
+  await fs.writeFile(EVENT_FILE, JSON.stringify(event, null, 2));
+  history.meta.last_event_key = eventKey;
+  history.meta.last_event_day = dayKey;
+  history.meta.last_event_created_at = event.created_at;
+  console.log(`[event] Daily map event created; change post required=${significant}; comparison available=${compareAvailable}`);
 } else {
-  if (!snapToday10Valid || !snapYest3) {
-    console.log("[event] Not enough history near targets yet (need snapshots near 10am today and 3pm yesterday).");
-  } else if (alreadyFired) {
-    console.log(`[event] Already fired for ${eventKey}`);
-  }
+  console.log(alreadyFired ? "[event] Daily event already created" : "[event] Waiting for today's snapshot at " + timeLabel);
 }
 
 // Always write history
@@ -559,7 +545,7 @@ console.log(`Wrote ${HISTORY_FILE} (snapshots=${history.snapshots.length})`);
 // ------------------------------
 // TEST MODE: always update event.json caption - SET TO FALSE OR DELETE THIS BEFORE PRODUCTION RUNS
 // ------------------------------
-const TEST_ALWAYS_EVENT = false;
+const TEST_ALWAYS_EVENT = false; // Legacy test events are ignored by the daily publishing script.
 
 function diffFromLastSnapshot(historySnapshots) {
   const snaps = historySnapshots || [];
@@ -646,4 +632,3 @@ if (TEST_ALWAYS_EVENT) {
 //   console.log("\n--- CAPTION_TEST ---\n" + fake + "\n--------------------\n");
 //   process.exit(0);
 // }
-
