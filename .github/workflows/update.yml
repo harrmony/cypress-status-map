@@ -1,72 +1,79 @@
-  name: Update Cypress status.json
+name: Update Cypress status.json
 
-  on:
-    workflow_dispatch:
-  
-  concurrency:
-    group: cypress-status-update
-    cancel-in-progress: false
+on:
+  workflow_dispatch:
 
-  permissions:
-    contents: write
+concurrency:
+  group: cypress-status-update
+  cancel-in-progress: false
 
-  jobs:
-    update:
-      runs-on: ubuntu-latest
-      steps:
-        - name: Checkout main (scripts)
-          uses: actions/checkout@v5
-          with:
-            ref: main
-            path: main
+permissions:
+  contents: write
 
-        - name: Setup Node
-          uses: actions/setup-node@v5
-          with:
-            node-version: "20"
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main (scripts)
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          path: main
 
-        - name: Install deps (main)
-          run: npm ci 
-          working-directory: main
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "20"
 
-        - name: Checkout data (json)
-          uses: actions/checkout@v5
-          with:
-            ref: data
-            path: data
+      - name: Install deps (main)
+        run: npm ci
+        working-directory: main
 
+      - name: Checkout data (json)
+        uses: actions/checkout@v5
+        with:
+          ref: data
+          path: data
 
-        - name: Fetch + build event/history/status
-          run: node ../main/scripts/fetch-status.mjs
-          working-directory: data
+      - name: Fetch + build event/history/status
+        run: node ../main/scripts/fetch-status.mjs
+        working-directory: data
 
-        - name: Generate IG image (caption overlay)
-          run: node ../main/scripts/post_instagraph.mjs --generate-only
-          working-directory: data
+      - name: Generate Instagram images (no publishing)
+        run: node ../main/scripts/post_instagraph.mjs --generate-only
+        working-directory: data
 
-        - name: Commit + push data (status/history/event/image)
-          run: |
-            git config user.name "status-bot"
-            git config user.email "status-bot@users.noreply.github.com"
-            git add status.json history.json
-            git add event.json 2>/dev/null || true
-            git add ig_post.png 2>/dev/null || true
-            git commit -m "Update status + IG image" || exit 0
+      - name: Commit + push data (status/history/event/images)
+        run: |
+          git config user.name "status-bot"
+          git config user.email "status-bot@users.noreply.github.com"
+          git add status.json history.json
+          for file in event.json ig_post.png ig_post.jpg ig_story.jpg ig_map_left.jpg ig_map_right.jpg ig_map_story_left.jpg ig_map_story_right.jpg; do
+            if [ -f "$file" ]; then git add "$file"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Update status + Instagram images"
             git push origin HEAD:data
-          working-directory: data
+          fi
+        working-directory: data
 
-        - name: Post Instagram update (if event exists)
-          env:
-            IG_USER_ID: ${{ secrets.IG_USER_ID }}
-            IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          run: node ../main/scripts/post_instagraph.mjs
-          working-directory: data
+      - name: Post Instagram update and daily map
+        id: publish
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: node ../main/scripts/post_instagraph.mjs
+        working-directory: data
 
-        - name: Commit + push post result (event.json)
-          run: |
-            git config user.name "status-bot"
-            git config user.email "status-bot@users.noreply.github.com"
-            git add event.json 2>/dev/null || true
-            git commit -m "Mark IG posted" || exit 0
+      # Persist successful items and container IDs even if a later post fails.
+      - name: Commit + push post results (event.json)
+        if: ${{ always() && steps.publish.outcome != 'skipped' }}
+        run: |
+          git config user.name "status-bot"
+          git config user.email "status-bot@users.noreply.github.com"
+          if [ -f event.json ]; then git add event.json; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Save Instagram publishing results"
             git push origin HEAD:data
-          working-directory: data
+          fi
+        working-directory: data
