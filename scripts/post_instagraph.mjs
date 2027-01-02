@@ -359,7 +359,7 @@ async function generateMapImages(snapshot) {
     return `<g transform="translate(${x} 0)" font-family="Arial, sans-serif" fill="#0B2D5C">
       <text x="28" y="39" font-weight="700" font-size="34">${name}</text>
       <text x="28" y="76" font-size="24">Report: ${timestamp}</text>
-      <text x="1052" y="39" text-anchor="end" font-size="23" font-weight="700">Unofficial • ${i+1}/2</text>
+      <text x="1052" y="39" text-anchor="end" font-size="23" font-weight="700">${i+1}/2</text>
       ${legend.map(([color, label, lx]) => `<circle cx="${lx+10}" cy="${footerTop+29}" r="10" fill="${color}"/>
       <text x="${lx+28}" y="${footerTop+37}" font-size="24" font-weight="600">${label}</text>`).join("")}
     </g>`;
